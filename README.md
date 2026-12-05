@@ -18,12 +18,75 @@ VS Code in the browser — run a full development environment on your FreeBSD se
 | **Source** | [https://github.com/coder/code-server](https://github.com/coder/code-server) |
 | **Website** | [https://coder.com/docs/code-server](https://coder.com/docs/code-server) |
 
-## Version Tags
-| Tag | Description | Best For |
-| :--- | :--- | :--- |
-| `latest` | **Upstream Binary**. Built from official release. | Most users — recommended. |
+!!! warning "Work in Progress"
+    This image is functional but may change significantly in a future release.
+
+Common dev tools (gcc, clang, llvm, python, gmake, git, ssh) are baked into the image for now.
+
+## Running commands as `root` in Terminal
+`doas` works out of the box -- it is setuid and configured with
+`permit nopass keepenv bsd`:
+```sh
+doas pkg install rust cargo
+```
+`sudo` is a shim that execs `doas`, so it works too. `-E` and `-H` are accepted
+and ignored (`doas.conf` already uses `keepenv`); other flags pass through.
+
+`su` works as well: the image ships `FreeBSD-pam`, without which it fails with
+`su: pam_start: System error`.
+
+!!! note "Requires Podman 5.8.4 or newer"
+    Older Podman dropped the setuid bit while unpacking images on FreeBSD, so
+    `doas`, `sudo` and `su` all failed in the container. Fixed by
+    [container-libs#935](https://github.com/podman-container-tools/container-libs/pull/935).
+    On older Podman, use `mdo` below.
+
+As an alternative that does not depend on the setuid bit, FreeBSD's MAC framework
+provides the `mdo` command.
+The `mac_do` kernel module has to be loaded on the host which runs Podman before the container is started.  
+You can load the module at runtime by running
+```sh
+kldload mac_do
+```
+To load the module automatically during boot you can add it to `rc.conf` with
+```sh
+sysrc kld_list+=mac_do
+```
+
+If the `mac_do` module is loaded when the container starts, it will automatically install a rule that allows the `bsd` user to execute commands as root by running `mdo <command>`.
+
+To disable the installation of the `mac_do` rule that allows the privilege elevation, you can set the `DISABLE_MDO` environment variable to `true` or `yes`:
+```yaml
+services:
+  code-server:
+    environment:
+      - DISABLE_MDO=true
+```    
+
+## Installing Packages
+In the terminal:
+```sh
+doas pkg install rust cargo
+```
+Or, if the `mac_do` module is loaded on the host:
+```sh
+mdo pkg install...
+```
+
+You can also install packages from the host using `podman exec`:
+```sh
+# Podman
+doas podman exec -it -u root code-server pkg install rust cargo
+
+# AppJail
+doas appjail cmd jexec code_server pkg install rust cargo
+```
+
+!!! warning "Packages are not persistent"
+    If you recreate the container, you will need to reinstall any packages you have added.
 
 ## Prerequisites
+
 Before deploying, ensure your host environment is ready. See the [Quick Start Guide](https://daemonless.io/guides/quick-start) for host setup instructions.
 
 ## Deployment
@@ -111,6 +174,14 @@ Save the files above, then run `appjail-director up`.
 >
 > To avoid exposing ports, just remove the `expose` option in your `appjail-director.yml` or from your command-line arguments.
 
+### Fjord
+
+Install and manage **code-server** on FreeBSD with [fjord](https://fjord.daemonless.io):
+
+```bash
+fjord install code-server
+```
+
 ### Bastille
 
 > [!WARNING]
@@ -159,73 +230,10 @@ Open `http://<server>:8080` from another machine (the server's own browser can't
 |------|----------|-------------|
 | `8080` | TCP | Web UI |
 
-!!! warning "Work in Progress"
-    This image is functional but may change significantly in a future release.
-
-Common dev tools (gcc, clang, llvm, python, gmake, git, ssh) are baked into the image for now.
-
-## Running commands as `root` in Terminal
-`doas` works out of the box -- it is setuid and configured with
-`permit nopass keepenv bsd`:
-```sh
-doas pkg install rust cargo
-```
-`sudo` is a shim that execs `doas`, so it works too. `-E` and `-H` are accepted
-and ignored (`doas.conf` already uses `keepenv`); other flags pass through.
-
-`su` works as well: the image ships `FreeBSD-pam`, without which it fails with
-`su: pam_start: System error`.
-
-!!! note "Requires Podman 5.8.4 or newer"
-    Older Podman dropped the setuid bit while unpacking images on FreeBSD, so
-    `doas`, `sudo` and `su` all failed in the container. Fixed by
-    [container-libs#935](https://github.com/podman-container-tools/container-libs/pull/935).
-    On older Podman, use `mdo` below.
-
-As an alternative that does not depend on the setuid bit, FreeBSD's MAC framework
-provides the `mdo` command.
-The `mac_do` kernel module has to be loaded on the host which runs Podman before the container is started.  
-You can load the module at runtime by running
-```sh
-kldload mac_do
-```
-To load the module automatically during boot you can add it to `rc.conf` with
-```sh
-sysrc kld_list+=mac_do
-```
-
-If the `mac_do` module is loaded when the container starts, it will automatically install a rule that allows the `bsd` user to execute commands as root by running `mdo <command>`.
-
-To disable the installation of the `mac_do` rule that allows the privilege elevation, you can set the `DISABLE_MDO` environment variable to `true` or `yes`:
-```yaml
-services:
-  code-server:
-    environment:
-      - DISABLE_MDO=true
-```    
-
-## Installing Packages
-In the terminal:
-```sh
-doas pkg install rust cargo
-```
-Or, if the `mac_do` module is loaded on the host:
-```sh
-mdo pkg install...
-```
-
-You can also install packages from the host using `podman exec`:
-```sh
-# Podman
-doas podman exec -it -u root code-server pkg install rust cargo
-
-# AppJail
-doas appjail cmd jexec code_server pkg install rust cargo
-```
-
-!!! warning "Packages are not persistent"
-    If you recreate the container, you will need to reinstall any packages you have added.
-
+## Version Tags
+| Tag | Description | Best For |
+| :--- | :--- | :--- |
+| `latest` | **Upstream Binary**. Built from official release. | Most users — recommended. |
 
 **Architectures:** amd64, aarch64
 **User:** `bsd` (UID/GID via PUID/PGID, defaults to 1000:1000)
