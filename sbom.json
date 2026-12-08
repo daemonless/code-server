@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-05T12:44:28Z",
+  "generated": "2026-12-08T10:50:07Z",
   "image": "code-server",
   "tags": {
     "latest-amd64": {
-      "app_version": "4.146.0",
+      "app_version": "4.149.0",
       "arch": "amd64",
-      "generated": "2026-12-05T12:42:39Z",
+      "generated": "2026-12-08T10:47:36Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -84,7 +84,7 @@
               "BSD2CLAUSE"
             ],
             "name": "FreeBSD-kerberos-lib",
-            "version": "15.1"
+            "version": "15.1p8"
           },
           {
             "licenses": [
@@ -224,7 +224,7 @@
               "BSD2CLAUSE"
             ],
             "name": "FreeBSD-runtime",
-            "version": "15.1p7"
+            "version": "15.1p8"
           },
           {
             "licenses": [
@@ -259,7 +259,7 @@
               "BSD2CLAUSE"
             ],
             "name": "FreeBSD-utilities",
-            "version": "15.1p4"
+            "version": "15.1p8"
           },
           {
             "licenses": [
@@ -436,7 +436,7 @@
               "MIT"
             ],
             "name": "jq",
-            "version": "1.8.2"
+            "version": "1.8.2_1"
           },
           {
             "licenses": [
@@ -613,7 +613,7 @@
               "BSD2CLAUSE"
             ],
             "name": "oniguruma",
-            "version": "6.9.10"
+            "version": "6.9.10_1"
           },
           {
             "licenses": [
@@ -808,11 +808,6 @@
             "version": "1.0.3"
           },
           {
-            "name": "@github/copilot-sdk",
-            "purl": "",
-            "version": "1.0.30-preview.0"
-          },
-          {
             "name": "@hpke/common",
             "purl": "",
             "version": "1.13.0"
@@ -835,7 +830,7 @@
           {
             "name": "@koromix/koffi-freebsd-x64",
             "purl": "",
-            "version": "3.3.4"
+            "version": "3.3.7"
           },
           {
             "name": "@microsoft/1ds-core-js",
@@ -856,6 +851,11 @@
             "name": "@microsoft/applicationinsights-shims",
             "purl": "",
             "version": "2.0.2"
+          },
+          {
+            "name": "@microsoft/copilot-sdk",
+            "purl": "",
+            "version": "2.0.3"
           },
           {
             "name": "@microsoft/dynamicproto-js",
@@ -1016,6 +1016,11 @@
             "name": "@vscode/deviceid",
             "purl": "",
             "version": "0.1.6"
+          },
+          {
+            "name": "@vscode/diff",
+            "purl": "",
+            "version": "0.0.2-154"
           },
           {
             "name": "@vscode/fs-copyfile",
@@ -1305,12 +1310,12 @@
           {
             "name": "code-oss",
             "purl": "",
-            "version": "1.146.0"
+            "version": "1.149.0"
           },
           {
             "name": "code-server",
             "purl": "",
-            "version": "4.146.0"
+            "version": "4.149.0"
           },
           {
             "name": "coffeescript",
@@ -1370,7 +1375,7 @@
           {
             "name": "copilot-chat",
             "purl": "",
-            "version": "0.74.0"
+            "version": "0.77.0"
           },
           {
             "name": "corepack",
@@ -1770,7 +1775,7 @@
           {
             "name": "i18next",
             "purl": "",
-            "version": "26.7.2"
+            "version": "27.2.11"
           },
           {
             "name": "iconv-lite",
@@ -1870,7 +1875,7 @@
           {
             "name": "js-yaml",
             "purl": "",
-            "version": "5.5.0"
+            "version": "5.5.1"
           },
           {
             "name": "jschardet",
@@ -1930,7 +1935,7 @@
           {
             "name": "koffi",
             "purl": "",
-            "version": "3.3.4"
+            "version": "3.3.7"
           },
           {
             "name": "latex",
@@ -2011,6 +2016,11 @@
             "name": "log",
             "purl": "",
             "version": "10.0.0"
+          },
+          {
+            "name": "lossless-json",
+            "purl": "",
+            "version": "4.3.3"
           },
           {
             "name": "lru-cache",
@@ -2160,7 +2170,7 @@
           {
             "name": "negotiator",
             "purl": "",
-            "version": "0.6.4"
+            "version": "0.6.5"
           },
           {
             "name": "netmask",
@@ -2170,7 +2180,7 @@
           {
             "name": "node-addon-api",
             "purl": "",
-            "version": "6.1.0"
+            "version": "7.1.0"
           },
           {
             "name": "node-gyp",
@@ -2326,6 +2336,11 @@
             "name": "path-to-regexp",
             "purl": "",
             "version": "8.4.2"
+          },
+          {
+            "name": "pdf-preview",
+            "purl": "",
+            "version": "10.0.0"
           },
           {
             "name": "pem",
@@ -2890,7 +2905,7 @@
           {
             "name": "vscode-textmate",
             "purl": "",
-            "version": "9.4.0"
+            "version": "9.4.1"
           },
           {
             "name": "vscode-theme-seti",
@@ -3026,12 +3041,12 @@
         "freebsd": 107,
         "go": 0,
         "java": 0,
-        "node": 435,
+        "node": 438,
         "php": 0,
         "python": 1,
         "ruby": 0,
         "rust": 10,
-        "total": 553
+        "total": 556
       }
     }
   }
