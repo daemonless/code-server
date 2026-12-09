@@ -3,7 +3,7 @@ name: code-server
 x-daemonless:
   title: "code-server"
   icon: ":material-microsoft-visual-studio-code:"
-  category: "Development"
+  category: "DevOps"
   description: "VS Code in the browser — run a full development environment on your FreeBSD server and access it from anywhere."
   notes: |
     !!! warning "Work in Progress"
@@ -31,7 +31,7 @@ x-daemonless:
 
     As an alternative that does not depend on the setuid bit, FreeBSD's MAC framework
     provides the `mdo` command.
-    The `mac_do` kernel module has to be loaded on the host which runs Podman before the container is started.  
+    The `mac_do` kernel module has to be loaded on the host which runs Podman before the container is started.
     You can load the module at runtime by running
     ```sh
     kldload mac_do
@@ -49,7 +49,7 @@ x-daemonless:
       code-server:
         environment:
           - DISABLE_MDO=true
-    ```    
+    ```
 
     ## Installing Packages
     In the terminal:
@@ -99,8 +99,6 @@ services:
     image: ghcr.io/daemonless/code-server:latest
     container_name: code-server
     restart: unless-stopped
-    
-    
 
     environment:
       - PUID=1000
