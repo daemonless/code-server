@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-08T10:46:56Z",
+  "generated": "2026-12-09T13:39:47Z",
   "image": "code-server",
   "tags": {
     "latest-aarch64": {
-      "app_version": "4.149.0",
+      "app_version": "4.149.1",
       "arch": "aarch64",
-      "generated": "2026-12-08T10:45:24Z",
+      "generated": "2026-12-09T13:37:47Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -1298,12 +1298,12 @@
           {
             "name": "code-oss",
             "purl": "",
-            "version": "1.149.0"
+            "version": "1.149.1"
           },
           {
             "name": "code-server",
             "purl": "",
-            "version": "4.149.0"
+            "version": "4.149.1"
           },
           {
             "name": "coffeescript",
