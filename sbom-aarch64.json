@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-09T16:52:45Z",
+  "generated": "2026-12-09T17:58:07Z",
   "image": "code-server",
   "tags": {
     "latest-aarch64": {
       "app_version": "4.149.1",
       "arch": "aarch64",
-      "generated": "2026-12-09T16:50:18Z",
+      "generated": "2026-12-09T17:55:48Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -1863,7 +1863,7 @@
           {
             "name": "js-yaml",
             "purl": "",
-            "version": "5.5.1"
+            "version": "5.6.0"
           },
           {
             "name": "jschardet",
