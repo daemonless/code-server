@@ -43,7 +43,7 @@ and ignored (`doas.conf` already uses `keepenv`); other flags pass through.
 
 As an alternative that does not depend on the setuid bit, FreeBSD's MAC framework
 provides the `mdo` command.
-The `mac_do` kernel module has to be loaded on the host which runs Podman before the container is started.  
+The `mac_do` kernel module has to be loaded on the host which runs Podman before the container is started.
 You can load the module at runtime by running
 ```sh
 kldload mac_do
@@ -61,7 +61,7 @@ services:
   code-server:
     environment:
       - DISABLE_MDO=true
-```    
+```
 
 ## Installing Packages
 In the terminal:
