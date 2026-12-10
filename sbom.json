@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-09T16:40:44Z",
+  "generated": "2026-12-10T09:36:19Z",
   "image": "code-server",
   "tags": {
     "latest-amd64": {
-      "app_version": "4.149.1",
+      "app_version": "4.150.0",
       "arch": "amd64",
-      "generated": "2026-12-09T16:38:19Z",
+      "generated": "2026-12-10T09:34:01Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -323,7 +323,7 @@
               "MPL20"
             ],
             "name": "ca_root_nss",
-            "version": "3.134"
+            "version": "3.135"
           },
           {
             "licenses": [
@@ -676,7 +676,7 @@
               "MPL20"
             ],
             "name": "p5-Mozilla-CA",
-            "version": "20261105"
+            "version": "20261204"
           },
           {
             "licenses": [
@@ -783,11 +783,6 @@
         "java": [],
         "node": [
           {
-            "name": "1to2",
-            "purl": "",
-            "version": "1.0.0"
-          },
-          {
             "name": "@coder/logger",
             "purl": "",
             "version": "3.0.1"
@@ -795,7 +790,7 @@
           {
             "name": "@devcontainers/cli",
             "purl": "",
-            "version": "0.88.0"
+            "version": "0.91.0"
           },
           {
             "name": "@epic-web/invariant",
@@ -830,7 +825,7 @@
           {
             "name": "@koromix/koffi-freebsd-x64",
             "purl": "",
-            "version": "3.3.7"
+            "version": "3.3.8"
           },
           {
             "name": "@microsoft/1ds-core-js",
@@ -855,7 +850,7 @@
           {
             "name": "@microsoft/copilot-sdk",
             "purl": "",
-            "version": "2.0.3"
+            "version": "2.0.10-unstable.48192117278.g64d038d"
           },
           {
             "name": "@microsoft/dynamicproto-js",
@@ -1020,7 +1015,7 @@
           {
             "name": "@vscode/diff",
             "purl": "",
-            "version": "0.0.2-154"
+            "version": "0.0.2-175"
           },
           {
             "name": "@vscode/fs-copyfile",
@@ -1168,11 +1163,6 @@
             "version": "3.0.4"
           },
           {
-            "name": "asn1",
-            "purl": "",
-            "version": "0.2.6"
-          },
-          {
             "name": "ast-types",
             "purl": "",
             "version": "0.13.4"
@@ -1191,11 +1181,6 @@
             "name": "bat",
             "purl": "",
             "version": "10.0.0"
-          },
-          {
-            "name": "bcrypt-pbkdf",
-            "purl": "",
-            "version": "1.0.2"
           },
           {
             "name": "bin-links",
@@ -1241,11 +1226,6 @@
             "name": "buffer-fill",
             "purl": "",
             "version": "1.0.0"
-          },
-          {
-            "name": "buildcheck",
-            "purl": "",
-            "version": "0.0.7"
           },
           {
             "name": "builtin-notebook-renderers",
@@ -1310,12 +1290,12 @@
           {
             "name": "code-oss",
             "purl": "",
-            "version": "1.149.1"
+            "version": "1.150.0"
           },
           {
             "name": "code-server",
             "purl": "",
-            "version": "4.149.1"
+            "version": "4.150.0"
           },
           {
             "name": "coffeescript",
@@ -1375,7 +1355,7 @@
           {
             "name": "copilot-chat",
             "purl": "",
-            "version": "0.77.0"
+            "version": "0.78.0"
           },
           {
             "name": "corepack",
@@ -1386,11 +1366,6 @@
             "name": "cpp",
             "purl": "",
             "version": "10.0.0"
-          },
-          {
-            "name": "cpu-features",
-            "purl": "",
-            "version": "0.0.10"
           },
           {
             "name": "cross-env",
@@ -1875,7 +1850,7 @@
           {
             "name": "js-yaml",
             "purl": "",
-            "version": "5.5.1"
+            "version": "5.6.0"
           },
           {
             "name": "jschardet",
@@ -1935,7 +1910,7 @@
           {
             "name": "koffi",
             "purl": "",
-            "version": "3.3.7"
+            "version": "3.3.8"
           },
           {
             "name": "latex",
@@ -2161,11 +2136,6 @@
             "name": "mute-stream",
             "purl": "",
             "version": "4.0.0"
-          },
-          {
-            "name": "nan",
-            "purl": "",
-            "version": "2.30.0"
           },
           {
             "name": "negotiator",
@@ -2450,7 +2420,7 @@
           {
             "name": "qs",
             "purl": "",
-            "version": "6.17.1"
+            "version": "6.17.2"
           },
           {
             "name": "r",
@@ -2663,11 +2633,6 @@
             "version": "10.0.0"
           },
           {
-            "name": "ssh2",
-            "purl": "",
-            "version": "1.17.0"
-          },
-          {
             "name": "ssri",
             "purl": "",
             "version": "14.0.0"
@@ -2791,11 +2756,6 @@
             "name": "tunnel-forwarding",
             "purl": "",
             "version": "10.0.0"
-          },
-          {
-            "name": "tweetnacl",
-            "purl": "",
-            "version": "0.14.5"
           },
           {
             "name": "type-is",
@@ -2935,7 +2895,7 @@
           {
             "name": "ws",
             "purl": "",
-            "version": "8.23.1"
+            "version": "8.23.2"
           },
           {
             "name": "xdg-basedir",
@@ -3041,12 +3001,12 @@
         "freebsd": 107,
         "go": 0,
         "java": 0,
-        "node": 438,
+        "node": 430,
         "php": 0,
         "python": 1,
         "ruby": 0,
         "rust": 10,
-        "total": 556
+        "total": 548
       }
     }
   }
