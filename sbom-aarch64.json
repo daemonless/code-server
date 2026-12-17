@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-17T14:15:37Z",
+  "generated": "2026-12-17T14:34:49Z",
   "image": "code-server",
   "tags": {
     "latest-aarch64": {
       "app_version": "4.151.0",
       "arch": "aarch64",
-      "generated": "2026-12-17T14:13:25Z",
+      "generated": "2026-12-17T14:32:54Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
