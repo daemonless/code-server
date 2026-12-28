@@ -18,8 +18,8 @@ VS Code in the browser — run a full development environment on your FreeBSD se
 | **Source** | [https://github.com/coder/code-server](https://github.com/coder/code-server) |
 | **Website** | [https://coder.com/docs/code-server](https://coder.com/docs/code-server) |
 
-!!! warning "Work in Progress"
-    This image is functional but may change significantly in a future release.
+> [!WARNING]
+> **Work in Progress:** This image is functional but may change significantly in a future release.
 
 Common dev tools (gcc, clang, llvm, python, gmake, git, ssh) are baked into the image for now.
 
@@ -35,11 +35,8 @@ and ignored (`doas.conf` already uses `keepenv`); other flags pass through.
 `su` works as well: the image ships `FreeBSD-pam`, without which it fails with
 `su: pam_start: System error`.
 
-!!! note "Requires Podman 5.8.4 or newer"
-    Older Podman dropped the setuid bit while unpacking images on FreeBSD, so
-    `doas`, `sudo` and `su` all failed in the container. Fixed by
-    [container-libs#935](https://github.com/podman-container-tools/container-libs/pull/935).
-    On older Podman, use `mdo` below.
+> [!NOTE]
+> **Requires Podman 5.8.4 or newer:** Older Podman dropped the setuid bit while unpacking images on FreeBSD, so `doas`, `sudo` and `su` all failed in the container. Fixed by [container-libs#935](https://github.com/podman-container-tools/container-libs/pull/935). On older Podman, use `mdo` below.
 
 As an alternative that does not depend on the setuid bit, FreeBSD's MAC framework
 provides the `mdo` command.
@@ -82,8 +79,8 @@ doas podman exec -it -u root code-server pkg install rust cargo
 doas appjail cmd jexec code_server pkg install rust cargo
 ```
 
-!!! warning "Packages are not persistent"
-    If you recreate the container, you will need to reinstall any packages you have added.
+> [!WARNING]
+> **Packages are not persistent:** If you recreate the container, you will need to reinstall any packages you have added.
 
 ## Prerequisites
 
